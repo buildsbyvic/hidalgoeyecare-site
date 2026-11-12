@@ -12,7 +12,7 @@ PHOTOS = {
     "img-02.jpg": "hero-slit-lamp", "img-03.jpg": "optomap", "img-04.jpg": "frames-browsing",
     "img-05.jpg": "frames-clear", "img-06.jpg": "lab-lensometer", "img-07.jpg": "checkin-forms",
     "img-08.jpg": "dr-hidalgo", "img-09.jpg": "team-group", "img-10.jpg": "carlos", "img-11.jpg": "victor",
-    "img-12.jpg": "evelyn", "img-13.jpg": "rachel", "img-14.jpg": "lisandra", "img-15.jpg": "giraldo",
+    "img-12.jpg": "evelyn", "img-15.jpg": "giraldo",
 }
 for src, name in PHOTOS.items():
     Image.open(IN / src).convert("RGB").save(OUT / f"{name}.webp", quality=80, method=6)
