@@ -350,3 +350,14 @@ footer h2 .en,footer h2 .es{display:inline;font-size:inherit}
 .retina-fig figcaption a{color:inherit}
 .note-box{margin-top:26px;background:#fff;border-left:4px solid var(--brand);border-radius:10px;padding:16px 20px;box-shadow:var(--shadow);font-size:15px}
 .checks li a{color:inherit}
+
+/* About page: Google 360° views of the lobby and optical lab */
+.tour-grid{display:grid;gap:26px;margin-top:8px}
+@media (min-width:860px){.tour-grid{grid-template-columns:1fr 1fr}}
+.tour-view{margin:0}
+.tour-frame{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,var(--sky-wash),var(--sky-soft));box-shadow:var(--shadow)}
+.tour-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tour-view figcaption{margin-top:14px}
+.tour-view figcaption b{display:block;font:600 17px var(--head);color:var(--ink)}
+.tour-view figcaption small{display:block;margin-top:4px;font-size:15px;color:var(--muted)}
+
