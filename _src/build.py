@@ -340,8 +340,8 @@ def layout(page, body, root, flags, year, lang="en", canonical=True):
            .replace("{{year}}", str(year)))
     if lang == "both":
         # On 404.html the language control switches in place, so it is a button, not a link
-        return re.sub(r'<a class="lang-btn" id="langBtn"[^>]*>(.*?)</a>',
-                      r'<button class="lang-btn" id="langBtn" type="button">\1</button>', doc, flags=re.S)
+        return re.sub(r'<a class="(lang-btn[^"]*)" id="(langBtn\w*)"[^>]*>(.*?)</a>',
+                      r'<button class="\1" id="\2" type="button" data-lang-switch>\3</button>', doc, flags=re.S)
     return keep_language(doc, lang)
 
 

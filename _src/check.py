@@ -144,7 +144,7 @@ for rel, pg in parsed.items():
             problems.append(f"{rel}: still holds {other} text or Spanish attributes")
         for a in re.finditer(r'<a\b[^>]*\bhref="([^"]+)"[^>]*>', raw):
             ref, tag = a.group(1), a.group(0)
-            if 'id="langBtn"' in tag or re.match(r"(https?:|tel:|mailto:|#)", ref) or "assets/" in ref:
+            if "data-lang-switch" in tag or re.match(r"(https?:|tel:|mailto:|#)", ref) or "assets/" in ref:
                 continue
             path = urlparse(urljoin("/" + rel, ref)).path
             if (lang == "es") != path.startswith("/es/"):

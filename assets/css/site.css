@@ -361,3 +361,10 @@ footer h2 .en,footer h2 .es{display:inline;font-size:inherit}
 .tour-view figcaption b{display:block;font:600 17px var(--head);color:var(--ink)}
 .tour-view figcaption small{display:block;margin-top:4px;font-size:15px;color:var(--muted)}
 
+/* Language switch in the sticky header: hidden while the blue top bar is on screen */
+.head-lang{display:none;border:1px solid var(--line);flex-shrink:0}
+header.site.show-lang .head-lang{display:inline-flex}
+.head-lang .lang-short{display:none}
+@media (max-width:1000px){header.site .wrap{gap:12px}}
+@media (max-width:480px){.head-lang .lang-long{display:none}.head-lang .lang-short{display:inline}.head-lang{padding:5px 11px}}
+

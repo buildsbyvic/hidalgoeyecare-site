@@ -23,17 +23,58 @@
     setAttrs(lang);
     window.dispatchEvent(new Event('resize')); /* carousels recount their pages */
   }
-  var langBtn = document.getElementById('langBtn');
+  var langSwitches = document.querySelectorAll('[data-lang-switch]');
   if (htmlEl.hasAttribute('data-both')) {
     setAttrs(htmlEl.getAttribute('data-lang') || 'en');
-    if (langBtn) {
-      langBtn.addEventListener('click', function (e) {
+    langSwitches.forEach(function (sw) {
+      sw.addEventListener('click', function (e) {
         e.preventDefault();
         var next = htmlEl.getAttribute('data-lang') === 'es' ? 'en' : 'es';
         try { localStorage.setItem('lang', next); } catch (err) { /* still switches for this page */ }
         setLang(next);
       });
+    });
+  } else {
+    /* Switching language opens the matching page; land at the same spot instead of the top.
+       Both versions share the same sections, so remember which section was in view and how far into it. */
+    var sections = function () { return document.querySelectorAll('main > section'); };
+    langSwitches.forEach(function (sw) {
+      sw.addEventListener('click', function () {
+        var y = window.scrollY, list = sections(), at = 0;
+        list.forEach(function (s, i) { if (s.offsetTop <= y + 1) at = i; });
+        var sec = list[at];
+        var spot = { path: sw.getAttribute('href'), i: at, f: sec ? (y - sec.offsetTop) / Math.max(1, sec.offsetHeight) : 0, y: y, t: Date.now() };
+        try { sessionStorage.setItem('langSpot', JSON.stringify(spot)); } catch (err) { /* lands at the top */ }
+      });
+    });
+    var spot = null;
+    try { spot = JSON.parse(sessionStorage.getItem('langSpot') || 'null'); sessionStorage.removeItem('langSpot'); } catch (err) { spot = null; }
+    if (spot && Date.now() - spot.t < 15000 && spot.y > 0) {
+      var restore = function () {
+        var sec = sections()[spot.i];
+        window.scrollTo(0, sec ? sec.offsetTop + spot.f * sec.offsetHeight : spot.y);
+      };
+      /* Web fonts and images can still change the page height after this runs, so re-apply
+         until the page settles, unless the visitor has started scrolling on their own. */
+      var touched = false;
+      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) {
+        window.addEventListener(ev, function () { touched = true; }, { once: true, passive: true });
+      });
+      var again = function () { if (!touched) restore(); };
+      restore();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
+      window.addEventListener('load', again, { once: true });
+      setTimeout(again, 600);
     }
+  }
+
+  /* Once the blue top bar scrolls away, show the language switch in the sticky header */
+  var utility = document.querySelector('.utility');
+  var siteHeader = document.querySelector('header.site');
+  if (utility && siteHeader && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      siteHeader.classList.toggle('show-lang', !entries[0].isIntersecting);
+    }).observe(utility);
   }
 
   var yr = document.getElementById('yr');
