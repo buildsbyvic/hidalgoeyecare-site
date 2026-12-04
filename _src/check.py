@@ -26,6 +26,7 @@ class Page(HTMLParser):
         self.h1 = 0
         self.canonical = None
         self.ld = []
+        self.alts = {}
         self._in_ld = False
 
     def handle_starttag(self, tag, attrs):
@@ -43,6 +44,8 @@ class Page(HTMLParser):
             self.meta[a.get("name") or a.get("property") or a.get("http-equiv")] = a.get("content")
         if tag == "link" and a.get("rel") == "canonical":
             self.canonical = a.get("href")
+        if tag == "link" and a.get("rel") == "alternate" and a.get("hreflang"):
+            self.alts[a["hreflang"]] = a.get("href")
         if tag == "h1":
             self.h1 += 1
         if re.fullmatch(r"h[1-6]", tag):
@@ -130,9 +133,21 @@ for rel, pg in parsed.items():
             problems.append(f"{rel}: missing {key}")
     if rel != "404.html" and not pg.canonical:
         problems.append(f"{rel}: missing canonical")
+    if rel != "404.html":
+        if len(pg.title) > 60:
+            problems.append(f"{rel}: title is {len(pg.title)} characters (max 60)")
+        if len(pg.meta.get("description") or "") > 155:
+            problems.append(f"{rel}: description is {len(pg.meta['description'])} characters (max 155)")
+        if not pg.ld:
+            problems.append(f"{rel}: no JSON-LD")
     for block in pg.ld:
-        if "rating" in json.dumps(json.loads(block)).lower():
-            problems.append(f"{rel}: rating markup in JSON-LD")
+        try:
+            data = json.dumps(json.loads(block)).lower()
+        except ValueError as err:
+            problems.append(f"{rel}: JSON-LD does not parse ({err})")
+            continue
+        if "rating" in data or '"review"' in data:
+            problems.append(f"{rel}: rating or review markup in JSON-LD")
     # Each page except 404.html holds one language; Spanish pages link to Spanish pages
     if rel != "404.html":
         raw = (ROOT / rel).read_text(encoding="utf-8")
@@ -149,6 +164,28 @@ for rel, pg in parsed.items():
             path = urlparse(urljoin("/" + rel, ref)).path
             if (lang == "es") != path.startswith("/es/"):
                 problems.append(f"{rel}: links to the other language: {ref}")
+
+# hreflang pairs point at each other, and each page's canonical is its own hreflang entry
+for rel, pg in parsed.items():
+    if not pg.alts or "refresh" in pg.meta:
+        continue
+    lang = "es" if rel.startswith("es/") else "en"
+    if pg.alts.get(lang) != pg.canonical:
+        problems.append(f"{rel}: hreflang {lang} is not the canonical")
+    for code, href in pg.alts.items():
+        if code == "x-default":
+            continue
+        other = parsed.get(urlparse(href).path.lstrip("/") + "index.html")
+        if not other or other.alts.get(lang) != pg.canonical:
+            problems.append(f"{rel}: hreflang {code} does not point back")
+
+# Claims the practice never makes on the site
+NEVER = [r"#1", r"number (one|1)", r"best (eye|optometrist|in tampa)", r"standard retina", r"AggregateRating"]
+for rel in parsed:
+    text = (ROOT / rel).read_text(encoding="utf-8")
+    for pat in NEVER:
+        if re.search(pat, text, re.I):
+            problems.append(f"{rel}: contains a claim the site never makes: {pat}")
 
 titles = [p.title for r, p in parsed.items() if "refresh" not in p.meta]
 if len(set(titles)) != len(titles):

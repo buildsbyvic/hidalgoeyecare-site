@@ -177,6 +177,18 @@
     });
     draw();
   });
+  /* Contact map: Google Maps loads only after the visitor asks for it (faster page, no Google request until then) */
+  document.querySelectorAll('[data-map]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var box = btn.closest('.map'), tpl = box && box.querySelector('template');
+      if (!tpl) return;
+      box.appendChild(tpl.content.cloneNode(true));
+      var frame = box.querySelector('iframe');
+      if (frame) frame.focus();
+      btn.closest('.fallback').setAttribute('aria-hidden', 'true');
+    });
+  });
+
   /* Count call, online booking and directions clicks in Umami (no cookies, no personal data) */
   document.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('a[href]') : null;

@@ -47,5 +47,19 @@ d.text((55, 350), "Se habla español", font=ImageFont.truetype(str(FONTS / "sego
 d.text((55, 415), "(813) 373-5873", font=ImageFont.truetype(str(FONTS / "segoeuib.ttf"), 44), fill=BRAND)
 card.save(OUT / "og-image.jpg", quality=85, optimize=True, progressive=True)
 
+# Prospera award (Vic's photo): crop to the trophy, 3:4
+award = Image.open(IN / "award-prospera-original.webp").convert("RGB").crop((80, 60, 880, 1127))
+award.resize((600, 800), Image.LANCZOS).save(OUT / "award-prospera.webp", quality=82, method=6)
+
+# Smaller copies for phones; build.py adds srcset for any image with a -640 copy
+for name in ("hero-slit-lamp", "optomap", "team-group", "optomap-retina", "lab-lensometer", "dr-hidalgo"):
+    im = Image.open(OUT / f"{name}.webp")
+    im.resize((640, round(im.height * 640 / im.width)), Image.LANCZOS).save(OUT / f"{name}-640.webp", quality=80, method=6)
+
+# Icons for browsers and phones (site.webmanifest). Only a 180px source exists, so 512 is upscaled.
+icon = Image.open(IN / "apple-touch-180.png").convert("RGBA")
+for size in (16, 32, 192, 512):
+    icon.resize((size, size), Image.LANCZOS).save(OUT / f"icon-{size}.png", optimize=True)
+
 total = sum(f.stat().st_size for f in OUT.iterdir())
 print(f"{len(list(OUT.iterdir()))} files, {total // 1024} KB")

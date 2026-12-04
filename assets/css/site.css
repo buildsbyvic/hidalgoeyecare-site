@@ -1,3 +1,6 @@
+/* Fonts are self-hosted (SIL Open Font License, see assets/fonts). Latin subset covers English and Spanish. */
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:500 700;font-display:swap;src:url(../fonts/montserrat-latin.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-style:normal;font-weight:400 600;font-display:swap;src:url(../fonts/open-sans-latin.woff2) format("woff2")}
 /* ============ Tokens: pulled from the logo ============ */
 :root{
   --brand:#0E76BC;        /* logo primary blue */
@@ -340,12 +343,10 @@ html[data-lang="es"] .rv-es{order:-1} /* reviews written in Spanish come first i
 /* Footer headings keep their small label size when they hold language runs */
 footer h2 .en,footer h2 .es{display:inline;font-size:inherit}
 
-/* Optomap page: sample retina image with an illustrative "standard view" ring */
+/* Optomap page: sample retina image */
 .retina-fig{margin:0}
 .retina-frame{position:relative;border-radius:12px;overflow:hidden;background:#000;box-shadow:var(--shadow)}
 .retina-frame img{display:block;width:100%;height:auto}
-.retina-ring{position:absolute;left:45%;top:48%;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px dashed #fff;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
-.retina-ring>span{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:8px;white-space:nowrap;font:600 12.5px/1.2 var(--head);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9)}
 .retina-fig figcaption{margin-top:12px;font-size:13px;line-height:1.5;color:var(--muted)}
 .retina-fig figcaption a{color:inherit}
 .note-box{margin-top:26px;background:#fff;border-left:4px solid var(--brand);border-radius:10px;padding:16px 20px;box-shadow:var(--shadow);font-size:15px}
@@ -368,3 +369,21 @@ header.site.show-lang .head-lang{display:inline-flex}
 @media (max-width:1000px){header.site .wrap{gap:12px}}
 @media (max-width:480px){.head-lang .lang-long{display:none}.head-lang .lang-short{display:inline}.head-lang{padding:5px 11px}}
 
+
+/* SEO overhaul additions */
+@media (min-width:1000px){.steps.s4{grid-template-columns:repeat(4,1fr)}}
+/* Contact map: loads Google Maps only when asked */
+.map .fallback{gap:12px;align-content:center}
+.map .fallback p{margin:0;font-weight:600}
+.map .fallback small{color:var(--muted);font-size:13px}
+.near{margin-top:44px;max-width:860px}
+.near h3{font-size:20px;margin-bottom:12px}
+/* FAQ page topic links */
+.faq-jump{padding:22px 0 0}
+.faq-jump p{margin:0;text-align:center;line-height:2.1;font:600 15px var(--head)}
+/* Related pages */
+.related .card h3{font-size:18px}
+.related .card .more{margin-top:auto;padding-top:14px}
+/* WCAG AA: the primary blue is 4.4:1 on the light blue tint, so links there use the darker blue (6.4:1) */
+section.tint a:not(.btn),section.tint .more,.hero a:not(.btn){color:var(--brand-dark)}
+.map .fallback small{color:var(--ink)}
