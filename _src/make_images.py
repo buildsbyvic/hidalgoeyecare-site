@@ -56,8 +56,9 @@ for name in ("hero-slit-lamp", "optomap", "team-group", "optomap-retina", "lab-l
     im = Image.open(OUT / f"{name}.webp")
     im.resize((640, round(im.height * 640 / im.width)), Image.LANCZOS).save(OUT / f"{name}-640.webp", quality=80, method=6)
 
-# Icons for browsers and phones (site.webmanifest). Only a 180px source exists, so 512 is upscaled.
-icon = Image.open(IN / "apple-touch-180.png").convert("RGBA")
+# Icons for browsers and phones (site.webmanifest). icon-1024.png is a sharpened rebuild of the
+# 180px icon (the original logo file is lost): edges redrawn crisp, same shapes and #0E76BC blue.
+icon = Image.open(IN / "icon-1024.png").convert("RGBA")
 for size in (16, 32, 192, 512):
     icon.resize((size, size), Image.LANCZOS).save(OUT / f"icon-{size}.png", optimize=True)
 
