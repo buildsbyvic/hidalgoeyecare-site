@@ -280,11 +280,12 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);paddin
 
 /* Review carousel */
 .rv{position:relative}
-.rv-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 4px 18px;scrollbar-width:none}
+.rv-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;scrollbar-width:none}
 .rv-track::-webkit-scrollbar{display:none}
 @media (min-width:700px){.rv-track{grid-auto-columns:calc((100% - 22px)/2)}}
 @media (min-width:1000px){.rv-track{grid-auto-columns:calc((100% - 44px)/3)}}
-@media (prefers-reduced-motion:reduce){.rv-track{scroll-behavior:auto}}
+/* No CSS smooth scrolling on the track: with scroll snap it makes Chrome treat the page as scrolled during load,
+   so PageSpeed cannot measure Largest Contentful Paint. The arrow buttons scroll smoothly from site.js instead. */
 .rv-track .review{scroll-snap-align:start}
 .rv-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}
 .rv-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--brand);background:#fff;color:var(--brand);display:grid;place-items:center;cursor:pointer}

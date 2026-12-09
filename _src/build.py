@@ -23,6 +23,7 @@ GBP_URL = f"https://www.google.com/maps?cid={int('5d618ea846087693', 16)}"  # Go
 SOCIAL = ["https://www.facebook.com/hidalgoeyecare", "https://www.instagram.com/hidalgoeyecare",
           "https://www.tiktok.com/@hidalgoeyecare", GBP_URL]
 AWARD = "2022 Success Stories Honoree, presented by Prospera, West Coast of Florida"
+AWARD_SOURCE = "https://www.prnewswire.com/news-releases/hispanic-owned-small-businesses-recognized-in-the-tampa-bay-area-301656449.html"
 # Areas named on the Contact page; the practice serves roughly 25 miles around the office.
 AREAS = ["Tampa", "Town 'n' Country", "Westchase", "Carrollwood", "Egypt Lake-Leto", "Westshore", "Citrus Park",
          "Northdale", "Lutz", "Oldsmar", "Clearwater"]
@@ -184,6 +185,9 @@ def ld_practice(lang):
         "founder": [{"@id": f"{SITE}/#dr-hidalgo"}, {"@type": "Person", "name": "Carlos Hidalgo"}],
         "employee": {"@id": f"{SITE}/#dr-hidalgo"},
         "sameAs": SOCIAL,
+        "subjectOf": {"@type": "NewsArticle", "url": AWARD_SOURCE,
+                      "headline": "Hispanic-owned, small businesses recognized in the Tampa Bay area",
+                      "datePublished": "2022-10-21", "publisher": {"@type": "Organization", "name": "PR Newswire"}},
     }
 
 
