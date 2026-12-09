@@ -47,12 +47,12 @@ d.text((55, 350), "Se habla español", font=ImageFont.truetype(str(FONTS / "sego
 d.text((55, 415), "(813) 373-5873", font=ImageFont.truetype(str(FONTS / "segoeuib.ttf"), 44), fill=BRAND)
 card.save(OUT / "og-image.jpg", quality=85, optimize=True, progressive=True)
 
-# Prospera award (Vic's photo): crop to the trophy, 3:4
-award = Image.open(IN / "award-prospera-original.webp").convert("RGB").crop((80, 60, 880, 1127))
-award.resize((600, 800), Image.LANCZOS).save(OUT / "award-prospera.webp", quality=82, method=6)
+# Prospera award: Vic's staged photo (2026-12-08), already 3:4
+award = Image.open(IN / "award-prospera-staged.jpg").convert("RGB")
+award.resize((900, 1200), Image.LANCZOS).save(OUT / "award-prospera.webp", quality=80, method=6)
 
 # Smaller copies for phones; build.py adds srcset for any image with a -640 copy
-for name in ("hero-slit-lamp", "optomap", "team-group", "optomap-retina", "lab-lensometer", "dr-hidalgo"):
+for name in ("hero-slit-lamp", "optomap", "team-group", "optomap-retina", "lab-lensometer", "dr-hidalgo", "award-prospera"):
     im = Image.open(OUT / f"{name}.webp")
     im.resize((640, round(im.height * 640 / im.width)), Image.LANCZOS).save(OUT / f"{name}-640.webp", quality=80, method=6)
 
