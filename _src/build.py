@@ -32,6 +32,11 @@ AREAS = ["Tampa", "Town 'n' Country", "Westchase", "Carrollwood", "Egypt Lake-Le
 GOOGLE_VERIFY = ""
 BING_VERIFY = ""
 
+# Online appointment requests (Weave). False hides every booking button and mention, in both languages,
+# and tells patients to call. Set to True and rebuild to bring them all back.
+ONLINE_BOOKING = False
+BOOKING_URL = "https://book2.getweave.com/b4cab330-e533-4508-a4f8-9a32c5b73595/request-appointment?source=WEBSITE"
+
 # The custom domain is live, so every build keeps the CNAME file.
 WRITE_CNAME = True
 
@@ -553,6 +558,7 @@ def llms_txt():
     """Plain summary for AI assistants (llmstxt.org format): facts that are already on the site."""
     pages = "\n".join(f"- [{p['title'].split(' | ')[0]}]({SITE}/{p['slug']}): {p['desc']}" for p in PAGES)
     pages_es = "\n".join(f"- [{p['title_es'].split(' | ')[0]}]({SITE}/es/{p['slug']})" for p in PAGES)
+    booking = (BOOKING_URL if ONLINE_BOOKING else "closed until further notice; call (813) 373-5873 to book")
     return f"""# {NAME}
 
 > Family-owned optometry practice in Tampa, Florida, since 2019. Dr. Janet Hidalgo, O.D., sees patients ages 3 and up
@@ -566,7 +572,7 @@ def llms_txt():
 - Self-pay: eye exam $60, or $95 with Optomap. With insurance, Optomap is $45 out of pocket. Cash, card or CareCredit.
 - Glasses: quoted at about 2 weeks, often ready sooner.
 - Recognition: {AWARD} (September 28, 2022).
-- Online appointment requests: https://book2.getweave.com/b4cab330-e533-4508-a4f8-9a32c5b73595/request-appointment?source=WEBSITE
+- Online appointment requests: {booking}
 
 ## Pages
 
@@ -596,7 +602,7 @@ def stub(path, target):
 
 def main():
     today = datetime.date.today()
-    flags = {"privacy": PRIVACY_SRC.exists()}
+    flags = {"privacy": PRIVACY_SRC.exists(), "booking": ONLINE_BOOKING}
 
     for page in PAGES:
         body = expand(read(SRC / "pages" / f"{page['src']}.html"), page)

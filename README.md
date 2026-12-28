@@ -30,6 +30,10 @@ Requires Python 3.10 or newer.
 4. Preview: `python -m http.server 8000`, then open http://localhost:8000
 5. Commit and push to `main`. GitHub Pages publishes the change within a few minutes.
 
+## Online booking on or off
+
+Set `ONLINE_BOOKING` near the top of `_src/build.py` to `True` or `False`, then build, check and push. `False` hides every online booking button and mention in both languages and tells patients to call.
+
 ## Contact
 
 Hidalgo Eye Care & Optical
