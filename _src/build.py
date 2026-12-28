@@ -567,7 +567,7 @@ def llms_txt():
 
 - Address: 5011 W Hillsborough Ave, Suite F, Tampa, FL 33634
 - Phone: (813) 373-5873 (call to book; we verify insurance before the visit). Fax: (813) 303-0895
-- Hours: Monday to Friday, 9 AM to 5 PM. Closed weekends and federal holidays. Walk-ins welcome; appointments have priority.
+- Hours: Monday to Friday, 9 AM to 5 PM. Closed weekends, New Year's Day, Memorial Day, July 4, Labor Day and Christmas Day. Walk-ins welcome; appointments have priority.
 - Insurance: most vision plans, plus Medicare and Medicaid. Call to confirm a specific plan.
 - Self-pay: eye exam $60, or $95 with Optomap. With insurance, Optomap is $45 out of pocket. Cash, card or CareCredit.
 - Glasses: quoted at about 2 weeks, often ready sooner.

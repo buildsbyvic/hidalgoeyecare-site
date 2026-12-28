@@ -94,7 +94,7 @@
     });
   }
 
-  /* Open / closed badge, Tampa time, closed on the 11 federal holidays */
+  /* Open / closed badge, Tampa time, closed on the 5 holidays the office takes */
   var status = document.getElementById('status');
   if (status) {
     try {
@@ -107,16 +107,8 @@
       var dow = new Date(y, m - 1, d).getDay();
       var nth = function (mo, wd, n) { var f = new Date(y, mo - 1, 1).getDay(); return 1 + ((wd - f + 7) % 7) + (n - 1) * 7; };
       var last = function (mo, wd) { var ld = new Date(y, mo, 0); return ld.getDate() - ((ld.getDay() - wd + 7) % 7); };
-      /* Weekend holidays are observed on the nearest weekday */
-      var obs = function (mo, dd) {
-        var w = new Date(y, mo - 1, dd).getDay();
-        var t = new Date(y, mo - 1, dd + (w === 6 ? -1 : w === 0 ? 1 : 0));
-        return [t.getMonth() + 1, t.getDate()];
-      };
-      var hol = [obs(1, 1), [1, nth(1, 1, 3)], [2, nth(2, 1, 3)], [5, last(5, 1)], obs(6, 19), obs(7, 4),
-        [9, nth(9, 1, 1)], [10, nth(10, 1, 2)], obs(11, 11), [11, nth(11, 4, 4)], obs(12, 25)];
-      /* New Year's Day on a Saturday is observed on Dec 31 of the year before */
-      if (new Date(y + 1, 0, 1).getDay() === 6) hol.push([12, 31]);
+      /* New Year's Day, Memorial Day, July 4, Labor Day, Christmas. One that falls on a weekend does not move to a weekday. */
+      var hol = [[1, 1], [5, last(5, 1)], [7, 4], [9, nth(9, 1, 1)], [12, 25]];
       var isHol = hol.some(function (x) { return x[0] === m && x[1] === d; });
       var mins = h * 60 + min;
       /* One-off hours by date (year-month-day): closing time in minutes after midnight, or 0 for closed all day.
