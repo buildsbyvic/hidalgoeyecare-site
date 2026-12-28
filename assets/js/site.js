@@ -119,16 +119,25 @@
       if (new Date(y + 1, 0, 1).getDay() === 6) hol.push([12, 31]);
       var isHol = hol.some(function (x) { return x[0] === m && x[1] === d; });
       var mins = h * 60 + min;
-      var open = !isHol && dow >= 1 && dow <= 5 && mins >= 540 && mins < 1020;
+      /* One-off hours by date (year-month-day): closing time in minutes after midnight, or 0 for closed all day.
+         backFrom/backUntil: while closed between these, the badge says "Opens Monday". Old dates do nothing. */
+      var special = { '2026-12-30': 720, '2026-12-31': 0, '2027-1-1': 0 };
+      var backFrom = 202612301200, backUntil = 202701040000;
+      var today = special[y + '-' + m + '-' + d];
+      var closes = today === undefined ? 1020 : today;
+      var stamp = (((y * 100 + m) * 100 + d) * 100 + h) * 100 + min;
+      var back = stamp >= backFrom && stamp < backUntil;
+      var short = closes > 0 && closes < 1020;
+      var open = !isHol && dow >= 1 && dow <= 5 && mins >= 540 && mins < closes;
       /* Each page only has its own language's badge text */
       var put = function (id, value) { var el = document.getElementById(id); if (el) el.textContent = value; };
       if (open) {
         status.classList.add('open');
-        put('stateEn', 'Open now'); put('subEn', 'Until 5 PM');
-        put('stateEs', 'Abierto ahora'); put('subEs', 'Hasta las 5 PM');
+        put('stateEn', 'Open now'); put('subEn', 'Until ' + (closes / 60 > 12 ? closes / 60 - 12 : closes / 60) + ' PM');
+        put('stateEs', 'Abierto ahora'); put('subEs', 'Hasta las ' + (closes / 60 > 12 ? closes / 60 - 12 : closes / 60) + ' PM');
       } else {
-        put('stateEn', isHol ? 'Closed today for the holiday' : 'Closed now'); put('subEn', 'Mon–Fri 9–5');
-        put('stateEs', isHol ? 'Cerrado hoy por día feriado' : 'Cerrado ahora'); put('subEs', 'Lun–Vie 9–5');
+        put('stateEn', isHol ? 'Closed today for the holiday' : 'Closed now'); put('subEn', back ? 'Opens Monday 9 AM' : short ? 'Today 9–12' : 'Mon–Fri 9–5');
+        put('stateEs', isHol ? 'Cerrado hoy por día feriado' : 'Cerrado ahora'); put('subEs', back ? 'Abre el lunes 9 AM' : short ? 'Hoy 9–12' : 'Lun–Vie 9–5');
       }
     } catch (err) { /* the static hours stay visible */ }
   }
